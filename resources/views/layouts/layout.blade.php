@@ -369,10 +369,12 @@
             مرافق المركز
         </a>
 
+        @if (auth()->user() && auth()->user()->role === 'admin')
         <a href="{{ url('/permissions') }}" class="{{ request()->is('permissions*') ? 'active' : '' }}">
             <i class="bi bi-shield-lock"></i>
             المستخدمون والصلاحيات
         </a>
+        @endif
 
         <a href="{{ url('/reports') }}" class="{{ request()->is('reports*') ? 'active' : '' }}">
             <i class="bi bi-bar-chart"></i>
@@ -414,8 +416,13 @@
                 </div>
 
                 <div class="profile-name">
-                    <strong>مدير المركز</strong>
-                    <div class="text-secondary small">إدارة النظام</div>
+                    <strong>{{ auth()->user()->name ?? 'مستخدم' }}</strong>
+                    <div class="text-secondary small">
+                        @php
+                            $roleLabels = ['admin' => 'مدير النظام', 'reception' => 'مسؤول المخيم'];
+                        @endphp
+                        {{ $roleLabels[auth()->user()->role ?? ''] ?? 'موظف' }}
+                    </div>
                 </div>
             </div>
         </header>
