@@ -58,13 +58,13 @@ class FamilyController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'head_name' => ['required', 'string', 'max:255'],
-            'national_id' => ['required', 'regex:/^[0-9]{8}$/', 'unique:families,national_id'],
+            'national_id' => ['required', 'regex:/^[0-9]{9}$/', 'unique:families,national_id'],
             'phone' => ['required', 'regex:/^[0-9]{10}$/'],
             'address' => ['required', 'string', 'max:1000'],
             'facility_id' => ['nullable', 'integer', 'exists:facilities,id'],
         ], [
             'national_id.required' => 'رقم الهوية مطلوب.',
-            'national_id.regex' => 'يجب أن يتكون رقم الهوية من 8 أرقام بالضبط.',
+            'national_id.regex' => 'يجب أن يتكون رقم الهوية من 9 أرقام بالضبط.',
             'national_id.unique' => 'رقم الهوية مسجل مسبقاً. عدّل رقم الهوية ثم احفظ الأسرة مرة أخرى.',
             'phone.required' => 'رقم الهاتف مطلوب.',
             'phone.regex' => 'يجب أن يتكون رقم الهاتف من 10 أرقام بالضبط.',
@@ -104,12 +104,12 @@ class FamilyController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'head_name' => ['required', 'string', 'max:255'],
-            'national_id' => ['required', 'regex:/^[0-9]{8}$/', Rule::unique('families', 'national_id')->ignore($family->id)],
+            'national_id' => ['required', 'regex:/^[0-9]{9}$/', Rule::unique('families', 'national_id')->ignore($family->id)],
             'phone' => ['required', 'regex:/^[0-9]{10}$/'],
             'address' => ['required', 'string', 'max:1000'],
             'facility_id' => ['nullable', 'integer', 'exists:facilities,id'],
         ], [
-            'national_id.regex' => 'يجب أن يتكون رقم الهوية من 8 أرقام بالضبط.',
+            'national_id.regex' => 'يجب أن يتكون رقم الهوية من 9 أرقام بالضبط.',
             'national_id.unique' => 'رقم الهوية مسجل مسبقاً. يرجى إدخال رقم آخر.',
             'phone.regex' => 'يجب أن يتكون رقم الهاتف من 10 أرقام بالضبط.',
         ]);

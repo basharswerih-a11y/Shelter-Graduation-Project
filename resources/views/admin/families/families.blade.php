@@ -172,7 +172,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">رقم الهوية</label>
-                    <input type="text" name="national_id" id="addFamilyNationalId" class="form-control @error('national_id') is-invalid @enderror" placeholder="8 أرقام" value="{{ old('national_id') }}" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" required>
+                    <input type="text" name="national_id" id="addFamilyNationalId" class="form-control @error('national_id') is-invalid @enderror" placeholder="9 أرقام" value="{{ old('national_id') }}" inputmode="numeric" pattern="[0-9]{9}" minlength="9" maxlength="9" required>
                     <div class="form-text">أدخل رقم الهوية </div>
                     @error('national_id')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                 </div>
@@ -235,7 +235,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">رقم الهوية</label>
-                    <input type="text" name="national_id" id="editFamilyNationalId" class="form-control" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" required>
+                    <input type="text" name="national_id" id="editFamilyNationalId" class="form-control" inputmode="numeric" pattern="[0-9]{9}" minlength="9" maxlength="9" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">رقم الهاتف</label>
@@ -337,11 +337,11 @@
         });
     });
 
-    // Keep identity and phone values numeric and within their exact permitted lengths.
+
     [
-        { id: 'addFamilyNationalId', length: 8 },
+        { id: 'addFamilyNationalId', length: 9 },
         { id: 'addFamilyPhone', length: 10 },
-        { id: 'editFamilyNationalId', length: 8 },
+        { id: 'editFamilyNationalId', length: 9 },
         { id: 'editFamilyPhone', length: 10 }
     ].forEach(function(field) {
         const input = document.getElementById(field.id);
@@ -351,7 +351,6 @@
         });
     });
 
-    // Reopen the add-family modal after validation errors without losing entered values.
     @if ($errors->any() && old('_form') === 'add_family')
         const addFamilyModal = new bootstrap.Modal(document.getElementById('addFamilyModal'));
         addFamilyModal.show();
